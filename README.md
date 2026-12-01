@@ -14,95 +14,52 @@ virtual lab.
 ## System Architecture
 
 ```mermaid
-flowchart TB
-    subgraph LAB["VirtualBox Lab Environment"]
-        W["Windows Management Host<br/>192.168.56.1"]
-        K["Kali Linux<br/>192.168.56.20"]
-    end
+flowchart TD
+    W["Windows Management Host<br/>192.168.56.1"]
+    K["Kali Linux<br/>192.168.56.20<br/>Nmap · Hydra"]
 
-    subgraph UBUNTU["Ubuntu Server — 192.168.56.10"]
-        H["Monitored Ubuntu Host"]
+    W -->|SSH Management · TCP 22| U
+    K -->|Attack Simulation| U
 
-        subgraph LOGS["Log Collection"]
-            SSH["SSH Authentication"]
-            SUDO["Sudo Activity"]
-            UFW["UFW Firewall"]
-            FIM["File Integrity Monitoring"]
-        end
+    U["Ubuntu Server 24.04 LTS<br/>192.168.56.10<br/>VirtualBox Host-Only · enp0s8"]
 
-        subgraph DETECTION["Detection Engineering"]
-            M["Wazuh Manager"]
-            D["Custom Decoder<br/>7 Custom Detection Rules"]
-            A["Security Alerts — alerts.json"]
-        end
+    U --> L["Security Logs<br/>SSH · Sudo · UFW<br/>Systemd Journald"]
+    U --> FIM["File Integrity Monitoring<br/>/opt/soc-lab/critical.conf"]
 
-        subgraph SIEM["SIEM & Visualization"]
-            FB["Filebeat"]
-            IDX["Wazuh Indexer"]
-            DASH["Custom SOC Dashboard"]
-        end
-
-        subgraph AUTO["Security Analysis Automation"]
-            P["Python Analysis Pipeline"]
-            TI["Local Threat Intelligence Feed"]
-            R["Integrated Incident Report"]
-            T["Attack Timeline"]
-            S["Alert Summary"]
-        end
-
-        subgraph NOTIFY["Real-Time Notification"]
-            N["Custom Telegram Integration"]
-            DB["SQLite Deduplication"]
-        end
-    end
-
-    TG["Telegram Bot API"]
-    USER["SOC Analyst"]
-
-    W -->|Administration| H
-    K -->|Attack Simulation| H
-
-    H --> SSH
-    H --> SUDO
-    H --> UFW
-    H --> FIM
-
-    SSH --> M
-    SUDO --> M
-    UFW --> M
+    L --> M["Wazuh Manager v4.14.11"]
     FIM --> M
 
-    M --> D --> A
+    M --> C["Detection Engineering<br/>7 Custom Rules · UFW Decoder<br/>MITRE ATT&CK"]
 
-    A --> FB --> IDX --> DASH
-    W -.->|HTTPS Access| DASH
+    C --> A["Security Alerts<br/>alerts.json"]
 
-    A -->|On-demand Analysis| P
-    TI --> P
-    P --> R
-    P --> T
-    P --> S
+    A --> F["Filebeat"]
+    F --> I["Wazuh Indexer"]
+    I --> D["SOC Dashboard<br/>HTTPS · TCP 443"]
 
-    A -->|Selected High Severity Alerts| N
-    N <-->|Notification State| DB
-    N --> TG --> USER
+    A -->|On-demand| P["Python Automation"]
+    P --> E["Attack Timeline<br/>IP Threat Intelligence"]
+    E --> R["Integrated Incident Report"]
 
-    DASH --> USER
-    R --> USER
+    A -->|Selected High Severity Alerts| N["Custom Telegram Integration"]
+    N --> S["Python Notifier<br/>SQLite Deduplication"]
+    S --> T["Telegram Security Alert"]
 
-    classDef host fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef logging fill:#f1f5f9,stroke:#64748b,color:#0f172a
-    classDef detection fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
-    classDef siem fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef automation fill:#f3e8ff,stroke:#9333ea,color:#581c87
-    classDef notification fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+    classDef host fill:#1e293b,stroke:#64748b,color:#ffffff
+    classDef log fill:#1e3a5f,stroke:#60a5fa,color:#ffffff
+    classDef detect fill:#1d4ed8,stroke:#60a5fa,color:#ffffff
+    classDef monitor fill:#14532d,stroke:#4ade80,color:#ffffff
+    classDef automation fill:#4c1d95,stroke:#a78bfa,color:#ffffff
+    classDef notify fill:#7c2d12,stroke:#fb923c,color:#ffffff
 
-    class W,K,H host
-    class SSH,SUDO,UFW,FIM logging
-    class M,D,A detection
-    class FB,IDX,DASH siem
-    class P,TI,R,T,S automation
-    class N,DB,TG,USER notification
+    class W,K,U host
+    class L,FIM log
+    class M,C,A detect
+    class F,I,D monitor
+    class P,E,R automation
+    class N,S,T notify
+
+    linkStyle default stroke:#94a3b8,stroke-width:1.5px
 ```
 
 ## Technology Stack
