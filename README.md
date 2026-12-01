@@ -107,6 +107,28 @@ security alerts across all seven custom detection rules.
 The Wazuh dashboard and Python-generated analysis report
 produced matching alert counts.
 
+## Project Demonstration
+
+### SOC Detection Dashboard
+
+Custom Wazuh dashboard displaying 19 security alerts
+across seven detection rules.
+
+![SOC Dashboard](screenshots/dashboard-overview.png)
+
+### Real-Time Telegram Notifications
+
+Automated security notifications with severity, MITRE ATT&CK
+mapping, timestamps and recommended investigation actions.
+
+![Telegram Alert](screenshots/telegram-alerts.png)
+
+### Automated Incident Analysis
+
+Python-generated report combining alert analysis, severity
+classification, IP enrichment and attack timeline reconstruction.
+
+![Analysis Report](screenshots/analysis-report.png)
 ## Security Automation
 
 The Python automation pipeline filters Wazuh alerts,
