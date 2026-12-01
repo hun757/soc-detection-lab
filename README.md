@@ -45,21 +45,6 @@ flowchart TD
     N --> S["Python Notifier<br/>SQLite Deduplication"]
     S --> T["Telegram Security Alert"]
 
-    classDef host fill:#1e293b,stroke:#64748b,color:#ffffff
-    classDef log fill:#1e3a5f,stroke:#60a5fa,color:#ffffff
-    classDef detect fill:#1d4ed8,stroke:#60a5fa,color:#ffffff
-    classDef monitor fill:#14532d,stroke:#4ade80,color:#ffffff
-    classDef automation fill:#4c1d95,stroke:#a78bfa,color:#ffffff
-    classDef notify fill:#7c2d12,stroke:#fb923c,color:#ffffff
-
-    class W,K,U host
-    class L,FIM log
-    class M,C,A detect
-    class F,I,D monitor
-    class P,E,R automation
-    class N,S,T notify
-
-    linkStyle default stroke:#94a3b8,stroke-width:1.5px
 ```
 
 ## Technology Stack
@@ -122,6 +107,55 @@ flowchart TD
 | T1110 | Brute Force |
 | T1078 | Valid Accounts |
 | T1548.003 | Sudo and Sudo Caching |
+
+## Attack Simulation
+
+Five controlled attack scenarios were implemented using
+Bash scripts on Kali Linux to validate the custom Wazuh
+detection rules.
+
+### Prerequisites
+
+- Kali Linux: 192.168.56.20
+- Ubuntu Server: 192.168.56.10
+- VirtualBox Host-Only Network
+- Nmap, Hydra and OpenSSH
+- Configured Wazuh detection rules
+- Authorised test account with appropriate permissions
+
+### Execution
+
+Run the following commands on Kali Linux.
+
+```bash
+cd ~/soc-detection-lab/attack-simulation
+```
+
+| Scenario | Command | Expected Rule |
+|---|---|---|
+| Port Scanning | `bash port_scan.sh --run` | 100106 |
+| SSH Brute Force | `bash ssh_brute_force.sh --run` | 100102 |
+| Suspicious SSH Login | `bash suspicious_login.sh --run` | 100101 / 100103 |
+| Privilege Escalation | `bash privilege_escalation.sh --run` | 100104 |
+| Critical File Modification | `bash file_modification.sh --run` | 100105 |
+
+### Safety Controls
+
+- Dry-run mode is enabled by default.
+- The `--run` argument is required for actual execution.
+- Scripts verify the lab network interface and source IP.
+- Brute-force testing uses dummy passwords and an invalid test account.
+- Credentials are not embedded in the scripts.
+- All simulations are restricted to the authorised virtual lab.
+
+### Detection Workflow
+
+1. Execute a simulation from Kali Linux.
+2. Collect security events on Ubuntu Server.
+3. Detect suspicious activity using Wazuh.
+4. Review alerts on the SOC dashboard.
+5. Receive Telegram notifications for selected high-severity alerts.
+6. Generate an integrated incident analysis report.
 
 ## Validation Results
 
