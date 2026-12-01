@@ -1,0 +1,154 @@
+--------------------------------------------------
+Timestamp: 2026-12-01T04:40:22.621+0000
+Rule ID: 100110
+Level: 3
+Severity: Low
+Description: SOC Lab: UFW blocked connection.
+Source IP: 192.168.56.20
+--------------------------------------------------
+Timestamp: 2026-12-01T04:40:22.616+0000
+Rule ID: 100110
+Level: 3
+Severity: Low
+Description: SOC Lab: UFW blocked connection.
+Source IP: 192.168.56.20
+--------------------------------------------------
+Timestamp: 2026-12-01T04:40:22.620+0000
+Rule ID: 100110
+Level: 3
+Severity: Low
+Description: SOC Lab: UFW blocked connection.
+Source IP: 192.168.56.20
+--------------------------------------------------
+Timestamp: 2026-12-01T04:40:24.618+0000
+Rule ID: 100110
+Level: 3
+Severity: Low
+Description: SOC Lab: UFW blocked connection.
+Source IP: 192.168.56.20
+--------------------------------------------------
+Timestamp: 2026-12-01T04:40:24.618+0000
+Rule ID: 100110
+Level: 3
+Severity: Low
+Description: SOC Lab: UFW blocked connection.
+Source IP: 192.168.56.20
+--------------------------------------------------
+Timestamp: 2026-12-01T04:40:24.618+0000
+Rule ID: 100110
+Level: 3
+Severity: Low
+Description: SOC Lab: UFW blocked connection.
+Source IP: 192.168.56.20
+--------------------------------------------------
+Timestamp: 2026-12-01T04:40:24.618+0000
+Rule ID: 100110
+Level: 3
+Severity: Low
+Description: SOC Lab: UFW blocked connection.
+Source IP: 192.168.56.20
+--------------------------------------------------
+Timestamp: 2026-12-01T04:40:24.618+0000
+Rule ID: 100110
+Level: 3
+Severity: Low
+Description: SOC Lab: UFW blocked connection.
+Source IP: 192.168.56.20
+--------------------------------------------------
+Timestamp: 2026-12-01T04:40:24.618+0000
+Rule ID: 100110
+Level: 3
+Severity: Low
+Description: SOC Lab: UFW blocked connection.
+Source IP: 192.168.56.20
+--------------------------------------------------
+Timestamp: 2026-12-01T04:40:24.618+0000
+Rule ID: 100106
+Level: 10
+Severity: Medium
+Description: SOC Lab: Suspected port scanning from 192.168.56.20.
+Source IP: 192.168.56.20
+--------------------------------------------------
+Timestamp: 2026-12-01T04:43:24.389+0000
+Rule ID: 100102
+Level: 12
+Severity: High
+Description: SOC Lab: SSH brute force from unapproved management IP.
+Source IP: 192.168.56.20
+--------------------------------------------------
+Timestamp: 2026-12-01T04:44:50.653+0000
+Rule ID: 100103
+Level: 13
+Severity: High
+Description: SOC Lab: SSH login success after suspected brute force.
+Source IP: 192.168.56.20
+--------------------------------------------------
+Timestamp: 2026-12-01T04:46:33.556+0000
+Rule ID: 100103
+Level: 13
+Severity: High
+Description: SOC Lab: SSH login success after suspected brute force.
+Source IP: 192.168.56.20
+--------------------------------------------------
+Timestamp: 2026-12-01T04:48:22.009+0000
+Rule ID: 100103
+Level: 13
+Severity: High
+Description: SOC Lab: SSH login success after suspected brute force.
+Source IP: 192.168.56.20
+--------------------------------------------------
+Timestamp: 2026-12-01T04:50:06.251+0000
+Rule ID: 100101
+Level: 10
+Severity: Medium
+Description: SOC Lab: SSH login from unapproved management IP.
+Source IP: 192.168.56.20
+--------------------------------------------------
+Timestamp: 2026-12-01T04:50:40.290+0000
+Rule ID: 100101
+Level: 10
+Severity: Medium
+Description: SOC Lab: SSH login from unapproved management IP.
+Source IP: 192.168.56.20
+--------------------------------------------------
+Timestamp: 2026-12-01T04:50:52.316+0000
+Rule ID: 100104
+Level: 10
+Severity: Medium
+Description: SOC Lab: Root shell launched through sudo.
+Source IP: N/A
+--------------------------------------------------
+Timestamp: 2026-12-01T04:51:48.425+0000
+Rule ID: 100101
+Level: 10
+Severity: Medium
+Description: SOC Lab: SSH login from unapproved management IP.
+Source IP: 192.168.56.20
+--------------------------------------------------
+Timestamp: 2026-12-01T04:51:51.249+0000
+Rule ID: 100105
+Level: 12
+Severity: High
+Description: SOC Lab: Critical file modified - /opt/soc-lab/critical.conf
+Source IP: N/A
+Modified File: /opt/soc-lab/critical.conf
+
+=== Rule Summary ===
+Rule 100110: 9
+Rule 100106: 1
+Rule 100102: 1
+Rule 100103: 3
+Rule 100101: 3
+Rule 100104: 1
+Rule 100105: 1
+
+=== Severity Summary ===
+Critical: 0
+High: 5
+Medium: 5
+Low: 9
+
+=== Source IP Summary ===
+192.168.56.20: 17 alerts
+
+Total custom alerts: 19

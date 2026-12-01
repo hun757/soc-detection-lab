@@ -1,0 +1,22 @@
+<group name="local,firewall,soc_lab,">
+
+  <rule id="100110" level="3">
+    <if_sid>5100</if_sid>
+    <decoded_as>soc-ufw</decoded_as>
+    <description>SOC Lab: UFW blocked connection.</description>
+    <group>firewall_block,</group>
+  </rule>
+
+  <rule id="100106" level="10" frequency="10" timeframe="60">
+    <if_matched_sid>100110</if_matched_sid>
+    <same_srcip />
+    <same_dstip />
+    <different_dstport />
+    <description>SOC Lab: Suspected port scanning from $(srcip).</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+    <group>port_scanning,reconnaissance,</group>
+  </rule>
+
+</group>

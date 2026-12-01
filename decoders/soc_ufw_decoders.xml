@@ -1,0 +1,7 @@
+<decoder name="soc-ufw">
+  <parent>kernel</parent>
+  <use_own_name>true</use_own_name>
+  <prematch type="pcre2">^(?:\[\s*\d+\.\d+\]\s+)?\[UFW BLOCK\]\s</prematch>
+  <regex type="pcre2">SRC=(\S+)\s+DST=(\S+)\s+.*?PROTO=(TCP|UDP)\s+SPT=(\d+)\s+DPT=(\d+)(?:\s|$)</regex>
+  <order>srcip,dstip,protocol,srcport,dstport</order>
+</decoder>

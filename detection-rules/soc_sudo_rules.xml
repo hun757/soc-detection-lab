@@ -1,0 +1,11 @@
+<group name="local,sudo,soc_lab,">
+  <rule id="100104" level="10">
+    <if_sid>5402,5403</if_sid>
+    <regex type="pcre2">;\s*USER=root\s*;\s*(?:TSID=\S+\s*;\s*)?COMMAND=(?:/usr)?/bin/(?:bash|sh|dash|zsh)(?:\s|$)</regex>
+    <description>SOC Lab: Root shell launched through sudo.</description>
+    <mitre>
+      <id>T1548.003</id>
+    </mitre>
+    <group>suspicious_privilege_escalation,</group>
+  </rule>
+</group>

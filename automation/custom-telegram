@@ -1,0 +1,8 @@
+#!/bin/bash
+
+exec /usr/bin/python3 \
+    /var/ossec/integrations/soc_telegram_notifier.py \
+    "$1" \
+    --send \
+    --config /var/ossec/etc/soc-telegram.json \
+    --state-db /var/ossec/queue/soc-notifications/sent_alerts.db

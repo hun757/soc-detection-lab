@@ -1,0 +1,29 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Backup files
+*.bak
+*.bak.*
+*.swp
+
+# Generated results
+automation/results/
+attack-simulation/results/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets and credentials
+.env
+.env.*
+telegram.json
+soc-telegram.json
+*.pem
+*.key
+wazuh-install-files.tar
+
+# Logs
+*.log

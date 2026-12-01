@@ -1,0 +1,4 @@
+=== IP Threat Intelligence ===
+Feed entries: 1
+192.168.56.10 : Ubuntu SIEM Server
+192.168.56.20 : Kali Simulation Host

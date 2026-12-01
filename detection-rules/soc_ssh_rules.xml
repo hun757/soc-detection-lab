@@ -1,0 +1,29 @@
+<group name="local,sshd,soc_lab,">
+
+  <rule id="100101" level="10">
+    <if_sid>5715</if_sid>
+    <srcip negate="yes">192.168.56.1</srcip>
+    <description>SOC Lab: SSH login from unapproved management IP.</description>
+    <group>authentication_success,</group>
+  </rule>
+  <rule id="100102" level="12">
+    <if_sid>5712</if_sid>
+    <srcip negate="yes">192.168.56.1</srcip>
+    <description>SOC Lab: SSH brute force from unapproved management IP.</description>
+    <mitre>
+     <id>T1110</id>
+    </mitre>
+   <group>authentication_failures,</group>
+  </rule>
+  <rule id="100103" level="13" frequency="2" timeframe="300">
+    <if_sid>100101</if_sid>
+    <if_matched_sid>100102</if_matched_sid>
+    <same_srcip />
+    <description>SOC Lab: SSH login success after suspected brute force.</description>
+    <mitre>
+     <id>T1110</id>
+     <id>T1078</id>
+    </mitre>
+    <group>authentication_success,suspected_compromise,</group>
+  </rule>
+</group>

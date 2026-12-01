@@ -1,0 +1,20 @@
+Timestamp UTC,Rule ID,Level,Source IP,Destination IP,User,File,Description
+2026-12-01T04:40:22.616+00:00,100110,3,192.168.56.20,192.168.56.10,N/A,N/A,SOC Lab: UFW blocked connection.
+2026-12-01T04:40:22.620+00:00,100110,3,192.168.56.20,192.168.56.10,N/A,N/A,SOC Lab: UFW blocked connection.
+2026-12-01T04:40:22.621+00:00,100110,3,192.168.56.20,192.168.56.10,N/A,N/A,SOC Lab: UFW blocked connection.
+2026-12-01T04:40:24.618+00:00,100110,3,192.168.56.20,192.168.56.10,N/A,N/A,SOC Lab: UFW blocked connection.
+2026-12-01T04:40:24.618+00:00,100110,3,192.168.56.20,192.168.56.10,N/A,N/A,SOC Lab: UFW blocked connection.
+2026-12-01T04:40:24.618+00:00,100110,3,192.168.56.20,192.168.56.10,N/A,N/A,SOC Lab: UFW blocked connection.
+2026-12-01T04:40:24.618+00:00,100110,3,192.168.56.20,192.168.56.10,N/A,N/A,SOC Lab: UFW blocked connection.
+2026-12-01T04:40:24.618+00:00,100110,3,192.168.56.20,192.168.56.10,N/A,N/A,SOC Lab: UFW blocked connection.
+2026-12-01T04:40:24.618+00:00,100110,3,192.168.56.20,192.168.56.10,N/A,N/A,SOC Lab: UFW blocked connection.
+2026-12-01T04:40:24.618+00:00,100106,10,192.168.56.20,192.168.56.10,N/A,N/A,SOC Lab: Suspected port scanning from 192.168.56.20.
+2026-12-01T04:43:24.389+00:00,100102,12,192.168.56.20,N/A,soc-lab-invalid,N/A,SOC Lab: SSH brute force from unapproved management IP.
+2026-12-01T04:44:50.653+00:00,100103,13,192.168.56.20,N/A,jeonghun,N/A,SOC Lab: SSH login success after suspected brute force.
+2026-12-01T04:46:33.556+00:00,100103,13,192.168.56.20,N/A,jeonghun,N/A,SOC Lab: SSH login success after suspected brute force.
+2026-12-01T04:48:22.009+00:00,100103,13,192.168.56.20,N/A,jeonghun,N/A,SOC Lab: SSH login success after suspected brute force.
+2026-12-01T04:50:06.251+00:00,100101,10,192.168.56.20,N/A,jeonghun,N/A,SOC Lab: SSH login from unapproved management IP.
+2026-12-01T04:50:40.290+00:00,100101,10,192.168.56.20,N/A,jeonghun,N/A,SOC Lab: SSH login from unapproved management IP.
+2026-12-01T04:50:52.316+00:00,100104,10,N/A,N/A,root,N/A,SOC Lab: Root shell launched through sudo.
+2026-12-01T04:51:48.425+00:00,100101,10,192.168.56.20,N/A,jeonghun,N/A,SOC Lab: SSH login from unapproved management IP.
+2026-12-01T04:51:51.249+00:00,100105,12,N/A,N/A,N/A,/opt/soc-lab/critical.conf,SOC Lab: Critical file modified - /opt/soc-lab/critical.conf
