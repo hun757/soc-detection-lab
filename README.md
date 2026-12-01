@@ -181,24 +181,6 @@ The lab demonstrates a complete investigation workflow:
 
 [View the Initial Validation Report](evidence/phase9-test/incident_report.md)
 
-## Limitations
-
-- The port scanning rule depends on available firewall logs.
-- Blocked connection events do not necessarily represent
-  distinct destination ports.
-- Source IP correlation alone cannot establish credential theft.
-- Sudo and file integrity events may not include source IPs.
-- Automated reports require human analyst validation.
-- Notification state persistence was verified, while exact
-  duplicate replay rejection requires final validation.
-
-## Future Improvements
-
-- Windows endpoint monitoring with Sysmon
-- Microsoft Sentinel integration
-- Additional detection use cases
-- Expanded threat intelligence integration
-- Automated incident response playbooks
 
 ## Disclaimer
 
