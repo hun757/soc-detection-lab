@@ -11,23 +11,98 @@ environment where security events are generated, detected,
 analysed, investigated, and contained within an authorised
 virtual lab.
 
-## Architecture
+## System Architecture
 
 ```mermaid
-flowchart TD
-    A[Windows Management Host] --> B[Ubuntu Server]
-    C[Kali Linux] -->|Attack Simulation| B
-    B --> D[SSH, Sudo and UFW Logs]
-    B --> E[File Integrity Monitoring]
-    D --> F[Wazuh Manager]
-    E --> F
-    F --> G[Custom Detection Rules]
-    G --> H[Filebeat]
-    H --> I[Wazuh Indexer]
-    I --> J[Custom SOC Dashboard]
-    G --> K[Python Analysis Automation]
-    G --> L[Telegram Notification]
-    K --> M[Incident Report]
+flowchart TB
+    subgraph LAB["VirtualBox Lab Environment"]
+        W["Windows Management Host<br/>192.168.56.1"]
+        K["Kali Linux<br/>192.168.56.20"]
+    end
+
+    subgraph UBUNTU["Ubuntu Server — 192.168.56.10"]
+        H["Monitored Ubuntu Host"]
+
+        subgraph LOGS["Log Collection"]
+            SSH["SSH Authentication"]
+            SUDO["Sudo Activity"]
+            UFW["UFW Firewall"]
+            FIM["File Integrity Monitoring"]
+        end
+
+        subgraph DETECTION["Detection Engineering"]
+            M["Wazuh Manager"]
+            D["Custom Decoder<br/>7 Custom Detection Rules"]
+            A["Security Alerts — alerts.json"]
+        end
+
+        subgraph SIEM["SIEM & Visualization"]
+            FB["Filebeat"]
+            IDX["Wazuh Indexer"]
+            DASH["Custom SOC Dashboard"]
+        end
+
+        subgraph AUTO["Security Analysis Automation"]
+            P["Python Analysis Pipeline"]
+            TI["Local Threat Intelligence Feed"]
+            R["Integrated Incident Report"]
+            T["Attack Timeline"]
+            S["Alert Summary"]
+        end
+
+        subgraph NOTIFY["Real-Time Notification"]
+            N["Custom Telegram Integration"]
+            DB["SQLite Deduplication"]
+        end
+    end
+
+    TG["Telegram Bot API"]
+    USER["SOC Analyst"]
+
+    W -->|Administration| H
+    K -->|Attack Simulation| H
+
+    H --> SSH
+    H --> SUDO
+    H --> UFW
+    H --> FIM
+
+    SSH --> M
+    SUDO --> M
+    UFW --> M
+    FIM --> M
+
+    M --> D --> A
+
+    A --> FB --> IDX --> DASH
+    W -.->|HTTPS Access| DASH
+
+    A -->|On-demand Analysis| P
+    TI --> P
+    P --> R
+    P --> T
+    P --> S
+
+    A -->|Selected High Severity Alerts| N
+    N <-->|Notification State| DB
+    N --> TG --> USER
+
+    DASH --> USER
+    R --> USER
+
+    classDef host fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef logging fill:#f1f5f9,stroke:#64748b,color:#0f172a
+    classDef detection fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef siem fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef automation fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef notification fill:#ffedd5,stroke:#ea580c,color:#7c2d12
+
+    class W,K,H host
+    class SSH,SUDO,UFW,FIM logging
+    class M,D,A detection
+    class FB,IDX,DASH siem
+    class P,TI,R,T,S automation
+    class N,DB,TG,USER notification
 ```
 
 ## Technology Stack
